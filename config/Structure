@@ -1,0 +1,49 @@
+DrugBank_ETL/
+│
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+├── requirements.txt
+├── .gitignore
+│
+├── run.py
+├── check_environment.py
+├── export_csv.py
+├── import_mysql.py
+├── verify_database.py
+│
+├── config/
+│   ├── __init__.py
+│   └── config.py
+│
+├── python/
+│   ├── __init__.py
+│   ├── logger.py
+│   ├── utils.py
+│   ├── csv_manager.py
+│   ├── xml_reader.py
+│   ├── models.py
+│   └── parsers/
+│       ├── __init__.py
+│       ├── basic_parser.py
+│       ├── group_parser.py
+│       ├── category_parser.py
+│       ├── synonym_parser.py
+│       ├── product_parser.py
+│       ├── external_identifier_parser.py
+│       ├── partner_parser.py
+│       ├── interaction_parser.py
+│       └── drug_parser.py
+│
+├── sql/
+│   ├── create_database.sql
+│   ├── pipeline.sql
+│   └── verify.sql
+│
+├── data/
+│   ├── input/
+│   │   └── drugbank_full.xml
+│   └── output/
+│
+├── logs/
+└── tests/

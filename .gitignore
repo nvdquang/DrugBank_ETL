@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Build
+build/
+dist/
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+
+# Database
+*.db
+*.sqlite
+
+# Output data
+data/output/
+
+# DrugBank XML (không nên đưa lên GitHub)
+data/input/drugbank_full.xml
+
+# Generated CSV
+*.csv
+
+# Zip files
+*.zip
+
+# Windows
+Thumbs.db
+Desktop.ini

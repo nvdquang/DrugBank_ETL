@@ -1,0 +1,120 @@
+# DrugBank_ET
+
+Bước 1. Tạo Virtual Environment
+Mở Terminal tại thư mục project
+DrugBank_ETL/
+Kiểm tra Python
+python --version
+
+Tạo môi trường ảo
+python -m venv venv
+
+Bước 2. Kích hoạt Virtual Environment
+Windows CMD
+venv\Scripts\activate
+PowerShell
+venv\Scripts\Activate.ps1
+Sau khi thành công sẽ thấy
+(venv)
+ở đầu dòng.
+
+Bước 3. Cài thư viện
+pip install -r requirements.txt
+Kiểm tra
+pip list
+Bạn sẽ thấy
+lxml
+mysql-connector-python
+pandas
+tqdm
+
+Bước 4. Chuẩn bị XML
+data/
+    input/
+        drugbank_full.xml
+
+Bước 5. Kiểm tra config.py
+Đảm bảo
+XML_FILE = INPUT_DIR / "drugbank_full.xml"
+MYSQL_HOST="localhost"
+MYSQL_USER="root"
+MYSQL_PASSWORD="********"
+
+Bước 6. Export XML → CSV
+Chạy
+python export_csv.py
+Nếu mọi thứ đúng sẽ thấy
+DrugBank ETL - Export CSV
+CSV Export Completed Successfully
+
+Bước 7. Kiểm tra thư mục csv
+csv/
+    drugs.csv
+    drug_groups_raw.csv
+    drug_categories_raw.csv
+    drug_synonyms.csv
+    drug_products.csv
+    drug_external_identifiers.csv
+    partners_raw.csv
+    drug_interactions.csv
+    drug_partner_interactions.csv
+
+Bước 8. Mở MySQL
+Đăng nhập
+mysql -u root -p
+hoặc mở MySQL Workbench.
+
+Bước 9. Kiểm tra LOCAL INFILE
+Trong MySQL
+SHOW VARIABLES LIKE 'local_infile';
+Kết quả nên là
+ON
+Nếu là OFF
+SET GLOBAL local_infile=1;
+Khởi động lại MySQL.
+
+Bước 10. Import vào MySQL
+Thoát MySQL
+Chạy
+python import_mysql.py
+Chương trình sẽ tự động
+create_database.sql
+↓
+pipeline.sql
+↓
+verify.sql
+
+Bước 11. Nếu thành công
+Log sẽ giống
+Executing create_database.sql
+Completed
+Executing pipeline.sql
+Completed
+Executing verify.sql
+Completed
+DrugBank Import Finished Successfully
+
+Bước 12. Kiểm tra Database
+Đăng nhập MySQL
+USE drugbank_db;
+Kiểm tra
+SHOW TABLES;
+Bạn sẽ thấy
+    drugs
+    groups
+    categories
+    partners
+    drug_synonyms
+    drug_products
+    drug_external_identifiers
+    drug_group_map
+    drug_category_map
+    drug_interactions
+    drug_partner_interactions
+
+Bước 13. Kiểm tra số lượng dữ liệu
+Ví dụ
+SELECT COUNT(*) FROM drugs;
+SELECT COUNT(*) FROM partners;
+SELECT COUNT(*) FROM drug_products;
+SELECT COUNT(*) FROM drug_interactions;
